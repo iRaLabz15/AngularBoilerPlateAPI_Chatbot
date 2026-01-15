@@ -1,0 +1,35 @@
+<div class="feenix-widget-container" *ngIf="account">
+    
+    <div class="chat-window" [class.hidden]="!isOpen">
+        <div class="chat-header">
+            <h3>FeenixBot</h3>
+            <button (click)="toggleChat()" class="close-btn">&times;</button>
+        </div>
+        
+        <div class="chat-messages" #scrollMe>
+            <div *ngFor="let msg of messages" 
+                 [ngClass]="{'message-user': msg.from === 'user', 'message-bot': msg.from === 'bot'}">
+                <div class="message-content" [innerHTML]="msg.text"></div>
+            </div>
+            
+            <div *ngIf="isLoading" class="message-bot">
+                <span class="loader"></span> Thinking...
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <input [(ngModel)]="userInput" 
+                   (keyup.enter)="sendMessage()" 
+                   [disabled]="isLoading"
+                   type="text" 
+                   placeholder="Ask the Phoenix..." 
+                   autocomplete="off">
+            <button (click)="sendMessage()" [disabled]="isLoading || !userInput">➤</button>
+        </div>
+    </div>
+
+    <button class="feenix-toggle-btn" (click)="toggleChat()">
+        🔥
+    </button>
+
+</div>
